@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MinuteMeter — GitHub Actions cost per job, on every PR</title>
+<meta name="description" content="See what your GitHub Actions runs actually cost. MinuteMeter attributes a USD cost to each job and comments the breakdown on every PR. Billing, spend & budget alerts — runs in CI, no signup." />
+<meta name="keywords" content="github actions cost, github actions billing, ci cost, github actions spend, self-hosted runner cost, actions budget, github actions price" />
+<link rel="canonical" href="https://minutemeter.vercel.app/" />
+<meta property="og:title" content="MinuteMeter — GitHub Actions cost per job, on every PR" />
+<meta property="og:description" content="Attribute a USD cost to each job and comment it on every PR. Budget alerts. Runs in CI, no signup." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://minutemeter.vercel.app/" />
+<style>
+  :root { --fg:#0d1117; --muted:#57606a; --bg:#fff; --accent:#1a7f37; --code:#f6f8fa; --border:#d0d7de; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--fg); background:var(--bg); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+  header { padding:64px 0 24px; }
+  .logo { font-weight:700; font-size:18px; }
+  .logo span { color:var(--accent); }
+  h1 { font-size:40px; line-height:1.15; margin:28px 0 12px; letter-spacing:-0.02em; }
+  .sub { font-size:19px; color:var(--muted); margin:0 0 28px; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:11px 20px; border-radius:8px; }
+  .cta.ghost { background:#fff; color:var(--fg); border:1px solid var(--border); margin-left:8px; }
+  pre { background:var(--code); border:1px solid var(--border); border-radius:8px; padding:16px; overflow:auto; font-size:13.5px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  h2 { font-size:24px; margin:48px 0 12px; letter-spacing:-0.01em; }
+  .card { border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin:14px 0; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th,td { border:1px solid var(--border); padding:7px 10px; text-align:left; }
+  td.n { text-align:right; }
+  .muted { color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} h1{font-size:32px;} }
+  footer { margin:64px 0 40px; color:var(--muted); font-size:14px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">💸 Minute<span>Meter</span></div>
+    <h1>See what your GitHub Actions runs actually cost.</h1>
+    <p class="sub">MinuteMeter attributes a USD cost to <strong>each job</strong> in a workflow run and comments the breakdown on every PR — so you catch expensive jobs <em>before</em> the bill arrives.</p>
+    <a class="cta" href="https://github.com/marketplace/actions/minutemeter-actions-cost">Get it on Marketplace</a>
+    <a class="cta ghost" href="https://github.com/fukushima62315-art/minutemeter">View on GitHub</a>
+  </header>
+
+  <div class="card">
+    <strong>Built for the 2026 pricing change.</strong> Self-hosted runners now cost
+    <code>$0.002/min</code> (from 2026-03-01) and most teams have no per-job visibility into
+    Actions <strong>cost</strong>, <strong>billing</strong>, or <strong>spend</strong>.
+    MinuteMeter runs inside your CI — no external dashboard, no sign-up, no data leaves GitHub.
+  </div>
+
+  <h2>Add it in 30 seconds</h2>
+  <pre><code># .github/workflows/minutemeter.yml
+name: MinuteMeter
+on:
+  workflow_run:
+    workflows: ["CI"]        # the workflow you want to price
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: minutemeter/minutemeter@v1
+        with:
+          budget_usd: "1.00"   # optional: flag runs over $1.00
+</code></pre>
+
+  <h2>What you get on every PR</h2>
+  <div class="card">
+    <strong>💸 MinuteMeter — GitHub Actions cost</strong><br/>
+    <span class="muted">Run total: $0.4820 · 🟢 ok vs budget $1.00</span>
+    <table style="margin-top:10px">
+      <tr><th>Job</th><th>Runner</th><th class="n">Min</th><th class="n">$</th></tr>
+      <tr><td>integration</td><td>macos</td><td class="n">7</td><td class="n">$0.4340</td></tr>
+      <tr><td>build</td><td>linux</td><td class="n">8</td><td class="n">$0.0480</td></tr>
+      <tr><td>lint</td><td>linux</td><td class="n">1</td><td class="n">$0.0060</td></tr>
+    </table>
+  </div>
+
+  <h2>Pricing</h2>
+  <div class="grid">
+    <div class="card">
+      <strong>Free</strong><br/>
+      <span class="muted">Open source · MIT</span>
+      <ul>
+        <li>Per-job cost on every PR</li>
+        <li>Budget flag per run</li>
+        <li>Job summary</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Pro / Team</strong> <span class="muted">— coming soon</span><br/>
+      <span class="muted">Org-wide</span>
+      <ul>
+        <li>Org rollups &amp; monthly budgets</li>
+        <li>Slack / Discord alerts</li>
+        <li>Cost history &amp; optimization tips</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>How costs are computed</h2>
+  <p class="muted">Per-job duration × the runner's list price per minute, billed per started minute (rounded up), matching GitHub's billing model. Runner type is detected from job labels (<code>ubuntu-latest</code>, <code>windows-latest</code>, <code>macos-latest</code>, <code>self-hosted</code>, larger runners). Figures are gross of included free minutes. MinuteMeter never fails your CI — API errors degrade to a warning.</p>
+
+  <footer>
+    MIT licensed · <a href="https://github.com/fukushima62315-art/minutemeter">GitHub</a> ·
+    <a href="https://github.com/marketplace/actions/minutemeter-actions-cost">Marketplace</a>
+  </footer>
+</div>
+</body>
+</html>
