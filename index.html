@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MinuteMeter — GitHub Actions cost per job, on every PR</title>
 <meta name="description" content="See what your GitHub Actions runs actually cost. MinuteMeter attributes a USD cost to each job and comments the breakdown on every PR. Billing, spend & budget alerts — runs in CI, no signup." />
-<meta name="keywords" content="github actions cost, github actions billing, ci cost, github actions spend, self-hosted runner cost, actions budget, github actions price" />
+<meta name="keywords" content="github actions cost, github actions minutes, github actions billing, copilot actions minutes, ci cost, github actions spend, actions budget, github actions price" />
 <link rel="canonical" href="https://minutemeter.vercel.app/" />
 <meta property="og:title" content="MinuteMeter — GitHub Actions cost per job, on every PR" />
 <meta property="og:description" content="Attribute a USD cost to each job and comment it on every PR. Budget alerts. Runs in CI, no signup." />
@@ -48,10 +48,11 @@
   </header>
 
   <div class="card">
-    <strong>Built for the 2026 pricing change.</strong> Self-hosted runners now cost
-    <code>$0.002/min</code> (from 2026-03-01) and most teams have no per-job visibility into
-    Actions <strong>cost</strong>, <strong>billing</strong>, or <strong>spend</strong>.
-    MinuteMeter runs inside your CI — no external dashboard, no sign-up, no data leaves GitHub.
+    <strong>Your Actions minutes are draining faster.</strong> Since <strong>June 1, 2026</strong>,
+    Copilot code review consumes the same Actions minutes your CI burns — out of one shared pool —
+    yet most teams have no per-job visibility into Actions <strong>cost</strong>, <strong>billing</strong>,
+    or <strong>spend</strong>. MinuteMeter runs inside your CI — no external dashboard, no sign-up,
+    no data leaves GitHub.
   </div>
 
   <h2>Add it in 30 seconds</h2>
@@ -110,7 +111,7 @@ jobs:
   </div>
 
   <h2>How costs are computed</h2>
-  <p class="muted">Per-job duration × the runner's list price per minute, billed per started minute (rounded up), matching GitHub's billing model. Runner type is detected from job labels (<code>ubuntu-latest</code>, <code>windows-latest</code>, <code>macos-latest</code>, <code>self-hosted</code>, larger runners). Figures are gross of included free minutes. MinuteMeter never fails your CI — API errors degrade to a warning.</p>
+  <p class="muted">Per-job duration × the runner's list price per minute, billed per started minute (rounded up), matching GitHub's billing model. Runner type is detected from job labels (<code>ubuntu-latest</code>, <code>windows-latest</code>, <code>macos-latest</code>, <code>self-hosted</code>, larger runners). Self-hosted is shown free — GitHub announced a $0.002/min self-hosted charge in Dec 2025 but shelved it. Figures are gross of included free minutes. MinuteMeter never fails your CI — API errors degrade to a warning.</p>
 
   <footer>
     MIT licensed · <a href="https://github.com/fukushima62315-art/minutemeter">GitHub</a> ·
